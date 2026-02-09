@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="NeuroAligned - Work in alignment with your brain, not against it. Productivity tools designed for neurodivergent individuals and inclusive teams."
+    />
+    <meta
+      property="og:title"
+      content="NeuroAligned - Neurodivergent Productivity Tools"
+    />
+    <meta
+      property="og:description"
+      content="Work in alignment with your brain, not against it. Designed for neurodivergent entrepreneurs and inclusive workplaces."
+    />
+    <meta property="og:type" content="website" />
+    <title>NeuroAligned - Work in Alignment with Your Brain</title>
+
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Lora:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+      html,
+      body {
+        color: hsl(0, 0%, 28%);
+      }
+
+      .gradient-1 {
+        background: linear-gradient(
+          135deg,
+          hsl(155, 45%, 42%) 0%,
+          hsl(175, 40%, 45%) 100%
+        );
+      }
+
+      .gradient-2 {
+        background: linear-gradient(
+          145deg,
+          hsl(160, 35%, 35%) 0%,
+          hsl(180, 40%, 45%) 100%
+        );
+      }
+
+      .nav-scrolled {
+        background-color: hsl(0, 0%, 100%);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .fade-in {
+        animation: fadeIn 0.6s ease-in-out;
+      }
+
+      .testimonial-fade {
+        transition: opacity 0.5s ease-in-out;
+      }
+
+      .animated-gradient-bg {
+        background: linear-gradient(
+          135deg,
+          #e0c3fc 0%,
+          #8ec5fc 25%,
+          #b8e6e1 50%,
+          #d4a5f9 75%,
+          #e0c3fc 100%
+        );
+        background-size: 400% 400%;
+        animation: gradientShift 15s ease infinite;
+      }
+
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="globals.css" />
+  </head>
+  <body class="font-sans antialiased">
+    <!-- Navigation -->
+    <nav
+      id="navbar"
+      class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out"
+    >
+      <div class="max-w-7xl mx-auto px-8 py-5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center">
+            <a href="#hero" class="text-2xl font-bold text-navbar-text"
+              >NeuroAligned</a
+            >
+          </div>
+
+          <!-- Desktop Navigation -->
+          <div class="hidden md:flex items-center space-x-8">
+            <a
+              href="#features"
+              class="text-navbar-text hover:text-primary transition-colors duration-150 ease-in-out cursor-pointer"
+              >Features</a
+            >
+            <a
+              href="#teams"
+              class="text-navbar-text hover:text-primary transition-colors duration-150 ease-in-out cursor-pointer"
+              >Teams</a
+            >
+            <a
+              href="#individuals"
+              class="text-navbar-text hover:text-primary transition-colors duration-150 ease-in-out cursor-pointer"
+              >Individuals</a
+            >
+            <a
+              href="#about"
+              class="text-navbar-text hover:text-primary transition-colors duration-150 ease-in-out cursor-pointer"
+              >About</a
+            >
+            <a
+              href="#contact"
+              class="text-navbar-text hover:text-primary transition-colors duration-150 ease-in-out cursor-pointer"
+              >Contact</a
+            >
+          </div>
+
+          <div class="hidden md:block">
+            <a
+              href="#cta"
+              class="inline-block px-6 py-3 bg-primary text-primary-foreground font-normal rounded transition-all duration-150 ease-in-out hover:bg-secondary"
+              >Start Free</a
+            >
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <button
+            id="mobile-menu-button"
+            class="md:hidden text-navbar-text focus:outline-none focus:ring-2 focus:ring-primary rounded p-2"
+            aria-label="Toggle mobile menu"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div
+      id="mobile-menu"
+      class="fixed inset-0 z-40 bg-white transform translate-x-full transition-transform duration-300 ease-in-out md:hidden"
+    >
+      <div class="flex flex-col h-full">
+        <div
+          class="flex items-center justify-between px-8 py-5 border-b border-gray-200"
+        >
+          <span class="text-2xl font-bold text-navbar-text">NeuroAligned</span>
+          <button
+            id="mobile-menu-close"
+            class="text-navbar-text focus:outline-none focus:ring-2 focus:ring-primary rounded p-2"
+            aria-label="Close mobile menu"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              ></path>
+            </svg>
+          </button>
+        </div>
+        <div class="flex flex-col space-y-6 px-8 py-8">
+          <a
+            href="#features"
+            class="text-navbar-text text-lg hover:text-primary transition-colors duration-150 ease-in-out cursor-pointer mobile-menu-link"
+            >Features</a
+          >
+          <a
+            href="#teams"
+            class="text-navbar-text text-lg hover:text-primary transition-colors duration-150 ease-in-out cursor-pointer mobile-menu-link"
+            >Teams</a
+          >
+          <a
+            href="#individuals"
+            class="text-navbar-text text-lg hover:text-primary transition-colors duration-150 ease-in-out cursor-pointer mobile-menu-link"
+            >Individuals</a
+          >
+          <a
+            href="#about"
+            class="text-navbar-text text-lg hover:text-primary transition-colors duration-150 ease-in-out cursor-pointer mobile-menu-link"
+            >About</a
+          >
+          <a
+            href="#contact"
+            class="text-navbar-text text-lg hover:text-primary transition-colors duration-150 ease-in-out cursor-pointer mobile-menu-link"
+            >Contact</a
+          >
+          <a
+            href="#cta"
+            class="inline-block px-6 py-3 bg-primary text-primary-foreground font-normal rounded text-center transition-all duration-150 ease-in-out hover:bg-secondary mobile-menu-link"
+            >Start Free</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <!-- Hero Section -->
+      <section
+        id="hero"
+        class="relative min-h-screen flex items-center justify-center overflow-hidden"
+      >
+        <div class="absolute inset-0 animated-gradient-bg"></div>
+        <div
+          class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/0 to-black/80"
+        ></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-8 py-32 text-center">
+          <h1
+            class="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 fade-in"
+          >
+            Work in alignment with your brain — not against it.
+          </h1>
+          <p
+            class="text-xl md:text-2xl text-white mb-12 max-w-3xl mx-auto fade-in"
+          >
+            Productivity tools designed for neurodivergent minds. Regulate,
+            plan, and thrive with AI-powered support that understands how you
+            work best.
+          </p>
+          <a
+            href="#cta"
+            class="inline-block px-8 py-4 bg-primary text-primary-foreground font-normal text-lg rounded transition-all duration-150 ease-in-out hover:bg-secondary fade-in"
+          >
+            Start Free — No Pressure
+          </a>
+        </div>
+      </section>
+
+      <!-- Pain Point Section -->
+      <section id="pain-points" class="py-32 px-8 bg-neutral">
+        <div class="max-w-7xl mx-auto">
+          <h2
+            class="text-4xl md:text-5xl font-bold text-center text-neutral-foreground mb-16"
+          >
+            Traditional productivity tools weren't built for you.
+          </h2>
+
+          <div class="grid md:grid-cols-3 gap-12">
+            <div class="text-center">
+              <img
+                src="https://c.animaapp.com/mleni3cd2G2zgC/img/ai_2.png"
+                alt="person experiencing quiet overwhelm at desk"
+                class="w-full h-64 object-cover rounded mb-6"
+                loading="lazy"
+              />
+              <h3 class="text-2xl font-bold text-neutral-foreground mb-4">
+                Burnout &amp; Overwhelm
+              </h3>
+              <p class="text-gray-700 leading-relaxed">
+                Constant pressure to perform leads to exhaustion and decreased
+                productivity over time.
+              </p>
+            </div>
+
+            <div class="text-center">
+              <img
+                src="https://c.animaapp.com/mleni3cd2G2zgC/img/ai_3.png"
+                alt="creative person focusing at workspace"
+                class="w-full h-64 object-cover rounded mb-6"
+                loading="lazy"
+              />
+              <h3 class="text-2xl font-bold text-neutral-foreground mb-4">
+                Poor Focus Management
+              </h3>
+              <p class="text-gray-700 leading-relaxed">
+                Generic tools ignore your unique attention patterns and energy
+                cycles.
+              </p>
+            </div>
+
+            <div class="text-center">
+              <img
+                src="https://c.animaapp.com/mleni3cd2G2zgC/img/ai_4.png"
+                alt="inclusive team collaborating calmly"
+                class="w-full h-64 object-cover rounded mb-6"
+                loading="lazy"
+              />
+              <h3 class="text-2xl font-bold text-neutral-foreground mb-4">
+                Low Retention
+              </h3>
+              <p class="text-gray-700 leading-relaxed">
+                Without proper support, talented neurodivergent employees leave
+                organizations.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Benefits Section -->
+      <section id="benefits" class="py-32 px-8 bg-white">
+        <div class="max-w-7xl mx-auto">
+          <h2
+            class="text-4xl md:text-5xl font-bold text-center text-hero-text mb-16"
+          >
+            How NeuroAligned helps you thrive.
+          </h2>
+
+          <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+            <div class="bg-gray-50 p-8 rounded">
+              <div
+                class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-6"
+              >
+                <svg
+                  class="w-8 h-8 text-primary-foreground"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-gray-900 mb-4">
+                Regulate Before You Work
+              </h3>
+              <p class="text-gray-700 leading-relaxed">
+                Check in with your nervous system before diving into tasks.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 p-8 rounded">
+              <div
+                class="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mb-6"
+              >
+                <svg
+                  class="w-8 h-8 text-secondary-foreground"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M13 10V3L4 14h7v7l9-11h-7z"
+                  ></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-gray-900 mb-4">
+                Plan Around Energy
+              </h3>
+              <p class="text-gray-700 leading-relaxed">
+                Schedule tasks when your brain is naturally ready for them.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 p-8 rounded">
+              <div
+                class="w-16 h-16 bg-tertiary rounded-full flex items-center justify-center mb-6"
+              >
+                <svg
+                  class="w-8 h-8 text-tertiary-foreground"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+                  ></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-gray-900 mb-4">
+                AI Support for Focus
+              </h3>
+              <p class="text-gray-700 leading-relaxed">
+                Get intelligent suggestions tailored to your cognitive patterns.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 p-8 rounded">
+              <div
+                class="w-16 h-16 bg-success rounded-full flex items-center justify-center mb-6"
+              >
+                <svg
+                  class="w-8 h-8 text-white"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-gray-900 mb-4">
+                Sustainable Habits
+              </h3>
+              <p class="text-gray-700 leading-relaxed">
+                Build routines that work with your brain, not against it.
+              </p>
+            </div>
+          </div>
+
+          <div class="text-center">
+            <a
+              href="#features"
+              class="inline-block px-8 py-4 bg-primary text-primary-foreground font-normal text-lg rounded transition-all duration-150 ease-in-out hover:bg-secondary"
+            >
+              Explore Features
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feature Overview Section -->
+      <section id="features" class="py-32 px-8 bg-neutral">
+        <div class="max-w-7xl mx-auto">
+          <h2
+            class="text-4xl md:text-5xl font-bold text-center text-neutral-foreground mb-16"
+          >
+            Features designed for neurodivergent success
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-12">
+            <div class="flex items-start space-x-6">
+              <div class="flex-shrink-0">
+                <div
+                  class="w-12 h-12 bg-primary rounded-full flex items-center justify-center"
+                >
+                  <svg
+                    class="w-6 h-6 text-primary-foreground"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                    ></path>
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-neutral-foreground mb-2">
+                  Nervous System Check-ins
+                </h3>
+                <p class="text-gray-700 leading-relaxed">
+                  Quick assessments to gauge your current state before starting
+                  work.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-6">
+              <div class="flex-shrink-0">
+                <div
+                  class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center"
+                >
+                  <svg
+                    class="w-6 h-6 text-secondary-foreground"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                    ></path>
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-neutral-foreground mb-2">
+                  Energy-Based Scheduling
+                </h3>
+                <p class="text-gray-700 leading-relaxed">
+                  Match tasks to your natural energy patterns throughout the
+                  day.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-6">
+              <div class="flex-shrink-0">
+                <div
+                  class="w-12 h-12 bg-tertiary rounded-full flex items-center justify-center"
+                >
+                  <svg
+                    class="w-6 h-6 text-tertiary-foreground"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"
+                    ></path>
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-neutral-foreground mb-2">
+                  Adaptive Task Breakdown
+                </h3>
+                <p class="text-gray-700 leading-relaxed">
+                  AI automatically breaks complex projects into manageable
+                  steps.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-6">
+              <div class="flex-shrink-0">
+                <div
+                  class="w-12 h-12 bg-success rounded-full flex items-center justify-center"
+                >
+                  <svg
+                    class="w-6 h-6 text-white"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+                    ></path>
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-neutral-foreground mb-2">
+                  Progress Tracking
+                </h3>
+                <p class="text-gray-700 leading-relaxed">
+                  Visual insights into your productivity patterns without
+                  judgment.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-6">
+              <div class="flex-shrink-0">
+                <div
+                  class="w-12 h-12 bg-primary rounded-full flex items-center justify-center"
+                >
+                  <svg
+                    class="w-6 h-6 text-primary-foreground"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
+                    ></path>
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-neutral-foreground mb-2">
+                  Gentle Reminders
+                </h3>
+                <p class="text-gray-700 leading-relaxed">
+                  Non-intrusive notifications that respect your focus state.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-6">
+              <div class="flex-shrink-0">
+                <div
+                  class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center"
+                >
+                  <svg
+                    class="w-6 h-6 text-secondary-foreground"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+                    ></path>
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-neutral-foreground mb-2">
+                  Team Collaboration
+                </h3>
+                <p class="text-gray-700 leading-relaxed">
+                  Share your working style with colleagues for better
+                  understanding.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Social Proof Section -->
+      <section id="social-proof" class="py-32 px-8 bg-white">
+        <div class="max-w-7xl mx-auto">
+          <h2
+            class="text-4xl md:text-5xl font-bold text-center text-hero-text mb-16"
+          >
+            Early measurable impact within weeks.
+          </h2>
+
+          <div class="grid md:grid-cols-3 gap-12 mb-16">
+            <div class="bg-gradient-1 p-12 rounded text-center">
+              <div class="text-5xl font-bold text-white mb-4">42%</div>
+              <p class="text-xl text-white">
+                Productivity boost reported by early users
+              </p>
+            </div>
+
+            <div class="bg-gradient-2 p-12 rounded text-center">
+              <div class="text-5xl font-bold text-white mb-4">68%</div>
+              <p class="text-xl text-white">
+                Improvement in employee retention for teams
+              </p>
+            </div>
+
+            <div class="bg-primary p-12 rounded text-center">
+              <div class="text-5xl font-bold text-primary-foreground mb-4">
+                95%
+              </div>
+              <p class="text-xl text-primary-foreground">
+                Users report reduced burnout symptoms
+              </p>
+            </div>
+          </div>
+
+          <div class="max-w-4xl mx-auto">
+            <div
+              id="testimonial-container"
+              class="bg-gray-50 p-12 rounded text-center"
+            >
+              <div class="testimonial-item">
+                <p class="text-2xl text-gray-800 italic mb-6 leading-relaxed">
+                  "For the first time in my career, I feel like a productivity
+                  tool actually understands how my brain works. NeuroAligned has
+                  been transformative."
+                </p>
+                <p class="text-lg font-bold text-gray-900">
+                  — Sarah K., Creative Director
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Differentiators Section -->
+      <section id="about" class="py-32 px-8 bg-neutral">
+        <div class="max-w-7xl mx-auto">
+          <h2
+            class="text-4xl md:text-5xl font-bold text-center text-neutral-foreground mb-16"
+          >
+            What makes NeuroAligned different.
+          </h2>
+
+          <div class="grid md:grid-cols-3 gap-12">
+            <div class="bg-white p-12 rounded">
+              <div
+                class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-6"
+              >
+                <svg
+                  class="w-8 h-8 text-primary-foreground"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                  ></path>
+                </svg>
+              </div>
+              <h3 class="text-2xl font-bold text-gray-900 mb-4">
+                Expertise-Driven
+              </h3>
+              <p class="text-gray-700 leading-relaxed">
+                Built with input from neuroscientists, psychologists, and
+                neurodivergent professionals.
+              </p>
+            </div>
+
+            <div class="bg-white p-12 rounded">
+              <div
+                class="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mb-6"
+              >
+                <svg
+                  class="w-8 h-8 text-secondary-foreground"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
+                  ></path>
+                </svg>
+              </div>
+              <h3 class="text-2xl font-bold text-gray-900 mb-4">
+                No Shame-Based Productivity
+              </h3>
+              <p class="text-gray-700 leading-relaxed">
+                We reject hustle culture. Our approach celebrates sustainable,
+                brain-aligned work.
+              </p>
+            </div>
+
+            <div class="bg-white p-12 rounded">
+              <div
+                class="w-16 h-16 bg-tertiary rounded-full flex items-center justify-center mb-6"
+              >
+                <svg
+                  class="w-8 h-8 text-tertiary-foreground"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+              </div>
+              <h3 class="text-2xl font-bold text-gray-900 mb-4">
+                Designed by Lived Experience
+              </h3>
+              <p class="text-gray-700 leading-relaxed">
+                Our team includes neurodivergent founders who understand these
+                challenges firsthand.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Teams Section -->
+      <section id="teams" class="py-32 px-8 bg-white">
+        <div class="max-w-7xl mx-auto">
+          <div class="grid md:grid-cols-2 gap-16 items-center">
+            <div>
+              <h2 class="text-4xl md:text-5xl font-bold text-hero-text mb-8">
+                Build more inclusive teams
+              </h2>
+              <p class="text-xl text-gray-700 mb-8 leading-relaxed">
+                Support neurodivergent employees with tools that help them
+                succeed. Improve retention, boost productivity, and create a
+                workplace where everyone can thrive.
+              </p>
+              <ul class="space-y-4 mb-8">
+                <li class="flex items-start space-x-4">
+                  <svg
+                    class="w-6 h-6 text-success flex-shrink-0 mt-1"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    ></path>
+                  </svg>
+                  <span class="text-gray-700"
+                    >Reduce burnout and improve employee wellbeing</span
+                  >
+                </li>
+                <li class="flex items-start space-x-4">
+                  <svg
+                    class="w-6 h-6 text-success flex-shrink-0 mt-1"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    ></path>
+                  </svg>
+                  <span class="text-gray-700"
+                    >Increase retention of talented neurodivergent staff</span
+                  >
+                </li>
+                <li class="flex items-start space-x-4">
+                  <svg
+                    class="w-6 h-6 text-success flex-shrink-0 mt-1"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    ></path>
+                  </svg>
+                  <span class="text-gray-700"
+                    >Meet accessibility and inclusion compliance goals</span
+                  >
+                </li>
+              </ul>
+              <a
+                href="#cta"
+                class="inline-block px-8 py-4 bg-primary text-primary-foreground font-normal text-lg rounded transition-all duration-150 ease-in-out hover:bg-secondary"
+              >
+                Book a Demo
+              </a>
+            </div>
+            <div>
+              <img
+                src="https://c.animaapp.com/mleni3cd2G2zgC/img/ai_5.png"
+                alt="two contrasting work environments"
+                class="w-full rounded"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Individuals Section -->
+      <section id="individuals" class="py-32 px-8 bg-neutral">
+        <div class="max-w-7xl mx-auto">
+          <div class="grid md:grid-cols-2 gap-16 items-center">
+            <div class="order-2 md:order-1">
+              <img
+                src="https://c.animaapp.com/mleni3cd2G2zgC/img/ai_3.png"
+                alt="creative person focusing at workspace"
+                class="w-full rounded"
+                loading="lazy"
+              />
+            </div>
+            <div class="order-1 md:order-2">
+              <h2
+                class="text-4xl md:text-5xl font-bold text-neutral-foreground mb-8"
+              >
+                Thrive as a neurodivergent entrepreneur
+              </h2>
+              <p class="text-xl text-gray-700 mb-8 leading-relaxed">
+                Whether you're building a business or managing freelance work,
+                NeuroAligned helps you work with your brain's natural rhythms
+                instead of fighting them.
+              </p>
+              <ul class="space-y-4 mb-8">
+                <li class="flex items-start space-x-4">
+                  <svg
+                    class="w-6 h-6 text-success flex-shrink-0 mt-1"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    ></path>
+                  </svg>
+                  <span class="text-gray-700"
+                    >Manage energy and avoid burnout</span
+                  >
+                </li>
+                <li class="flex items-start space-x-4">
+                  <svg
+                    class="w-6 h-6 text-success flex-shrink-0 mt-1"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    ></path>
+                  </svg>
+                  <span class="text-gray-700"
+                    >Build sustainable work habits that stick</span
+                  >
+                </li>
+                <li class="flex items-start space-x-4">
+                  <svg
+                    class="w-6 h-6 text-success flex-shrink-0 mt-1"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    ></path>
+                  </svg>
+                  <span class="text-gray-700"
+                    >Get AI support tailored to your cognitive style</span
+                  >
+                </li>
+              </ul>
+              <a
+                href="#cta"
+                class="inline-block px-8 py-4 bg-primary text-primary-foreground font-normal text-lg rounded transition-all duration-150 ease-in-out hover:bg-secondary"
+              >
+                Start Free — No Pressure
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section id="cta" class="py-32 px-8 bg-white">
+        <div class="max-w-7xl mx-auto">
+          <h2
+            class="text-4xl md:text-5xl font-bold text-center text-hero-text mb-16"
+          >
+            See if NeuroAligned fits your team or yourself.
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-12">
+            <div class="bg-gradient-1 p-12 rounded text-center">
+              <h3 class="text-3xl font-bold text-white mb-6">For Teams</h3>
+              <p class="text-xl text-white mb-8 leading-relaxed">
+                Support your neurodivergent employees with tools designed for
+                inclusion and productivity.
+              </p>
+              <a
+                href="#contact"
+                class="inline-block px-8 py-4 bg-white text-primary font-normal text-lg rounded transition-all duration-150 ease-in-out hover:bg-gray-100"
+              >
+                Book a Demo
+              </a>
+            </div>
+
+            <div class="bg-gradient-2 p-12 rounded text-center">
+              <h3 class="text-3xl font-bold text-white mb-6">
+                For Individuals
+              </h3>
+              <p class="text-xl text-white mb-8 leading-relaxed">
+                Start working in alignment with your brain today. No credit card
+                required.
+              </p>
+              <a
+                href="#contact"
+                class="inline-block px-8 py-4 bg-white text-secondary font-normal text-lg rounded transition-all duration-150 ease-in-out hover:bg-gray-100"
+              >
+                Start Free — No Pressure
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="py-32 px-8 bg-neutral">
+        <div class="max-w-3xl mx-auto text-center">
+          <h2
+            class="text-4xl md:text-5xl font-bold text-neutral-foreground mb-8"
+          >
+            Get in touch
+          </h2>
+          <p class="text-xl text-gray-700 mb-12 leading-relaxed">
+            Have questions? Want to learn more? We'd love to hear from you.
+          </p>
+
+          <div class="bg-white p-12 rounded">
+            <form class="space-y-6">
+              <div class="text-left">
+                <label for="name" class="block text-gray-900 font-bold mb-2"
+                  >Name</label
+                >
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  class="w-full px-4 py-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary text-gray-900"
+                  required=""
+                />
+              </div>
+
+              <div class="text-left">
+                <label for="email" class="block text-gray-900 font-bold mb-2"
+                  >Email</label
+                >
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="w-full px-4 py-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary text-gray-900"
+                  required=""
+                />
+              </div>
+
+              <div class="text-left">
+                <label for="interest" class="block text-gray-900 font-bold mb-2"
+                  >I'm interested in</label
+                >
+                <select
+                  id="interest"
+                  name="interest"
+                  class="w-full px-4 py-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary text-gray-900"
+                  required=""
+                >
+                  <option value="">Select an option</option>
+                  <option value="teams">NeuroAligned for Teams</option>
+                  <option value="individual">Individual Account</option>
+                  <option value="partnership">Partnership Opportunities</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <div class="text-left">
+                <label for="message" class="block text-gray-900 font-bold mb-2"
+                  >Message</label
+                >
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="5"
+                  class="w-full px-4 py-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary text-gray-900"
+                  required=""
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full px-8 py-4 bg-primary text-primary-foreground font-normal text-lg rounded transition-all duration-150 ease-in-out hover:bg-secondary"
+              >
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16 px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-3 gap-12 mb-12">
+          <div>
+            <h3 class="text-xl font-bold mb-6">Product</h3>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="#features"
+                  class="text-gray-300 hover:text-white transition-colors duration-150 ease-in-out cursor-pointer"
+                  >Features</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#teams"
+                  class="text-gray-300 hover:text-white transition-colors duration-150 ease-in-out cursor-pointer"
+                  >For Teams</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#individuals"
+                  class="text-gray-300 hover:text-white transition-colors duration-150 ease-in-out cursor-pointer"
+                  >For Individuals</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#social-proof"
+                  class="text-gray-300 hover:text-white transition-colors duration-150 ease-in-out cursor-pointer"
+                  >Case Studies</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-xl font-bold mb-6">Company</h3>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="#about"
+                  class="text-gray-300 hover:text-white transition-colors duration-150 ease-in-out cursor-pointer"
+                  >About Us</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#contact"
+                  class="text-gray-300 hover:text-white transition-colors duration-150 ease-in-out cursor-pointer"
+                  >Contact</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-300 hover:text-white transition-colors duration-150 ease-in-out cursor-pointer"
+                  >Careers</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-300 hover:text-white transition-colors duration-150 ease-in-out cursor-pointer"
+                  >Blog</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-xl font-bold mb-6">Connect</h3>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-300 hover:text-white transition-colors duration-150 ease-in-out cursor-pointer"
+                  >LinkedIn</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-300 hover:text-white transition-colors duration-150 ease-in-out cursor-pointer"
+                  >Twitter</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-300 hover:text-white transition-colors duration-150 ease-in-out cursor-pointer"
+                  >YouTube</a
+                >
+              </li>
+            </ul>
+            <div class="mt-8">
+              <p class="text-gray-300 text-sm leading-relaxed">
+                Accessibility Notice: We are committed to WCAG 2.1 AA
+                compliance. If you encounter any barriers, please contact us.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-gray-800 pt-8">
+          <div
+            class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0"
+          >
+            <p class="text-gray-400 text-sm">
+              © 2024 NeuroAligned. All rights reserved.
+            </p>
+            <div class="flex space-x-6">
+              <a
+                href="#"
+                class="text-gray-400 hover:text-white text-sm transition-colors duration-150 ease-in-out cursor-pointer"
+                >Privacy Policy</a
+              >
+              <a
+                href="#"
+                class="text-gray-400 hover:text-white text-sm transition-colors duration-150 ease-in-out cursor-pointer"
+                >Terms of Service</a
+              >
+              <a
+                href="#"
+                class="text-gray-400 hover:text-white text-sm transition-colors duration-150 ease-in-out cursor-pointer"
+                >Cookie Policy</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile menu toggle
+      const mobileMenuButton = document.getElementById('mobile-menu-button');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileMenuClose = document.getElementById('mobile-menu-close');
+      const mobileMenuLinks = document.querySelectorAll('.mobile-menu-link');
+
+      mobileMenuButton.addEventListener('click', () => {
+        mobileMenu.classList.remove('translate-x-full');
+      });
+
+      mobileMenuClose.addEventListener('click', () => {
+        mobileMenu.classList.add('translate-x-full');
+      });
+
+      mobileMenuLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('translate-x-full');
+        });
+      });
+
+      // Navbar scroll effect
+      const navbar = document.getElementById('navbar');
+      let lastScroll = 0;
+
+      window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;
+
+        if (currentScroll > 100) {
+          navbar.classList.add('nav-scrolled');
+        } else {
+          navbar.classList.remove('nav-scrolled');
+        }
+
+        lastScroll = currentScroll;
+      });
+
+      // Testimonial rotation
+      const testimonials = [
+        {
+          quote:
+            'For the first time in my career, I feel like a productivity tool actually understands how my brain works. NeuroAligned has been transformative.',
+          author: 'Sarah K., Creative Director',
+        },
+        {
+          quote:
+            "As a team lead, I've seen our neurodivergent employees thrive with NeuroAligned. Retention is up and burnout is down.",
+          author: 'Michael T., Engineering Manager',
+        },
+        {
+          quote:
+            'I finally have a system that works with my ADHD instead of against it. My business has never been more sustainable.',
+          author: 'Jamie L., Entrepreneur',
+        },
+      ];
+
+      let currentTestimonial = 0;
+      const testimonialContainer = document.getElementById(
+        'testimonial-container',
+      );
+
+      function rotateTestimonial() {
+        const testimonialItem =
+          testimonialContainer.querySelector('.testimonial-item');
+        testimonialItem.style.opacity = '0';
+
+        setTimeout(() => {
+          currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+          const testimonial = testimonials[currentTestimonial];
+
+          testimonialItem.innerHTML = `
+          <p class="text-2xl text-gray-800 italic mb-6 leading-relaxed">
+            "${testimonial.quote}"
+          </p>
+          <p class="text-lg font-bold text-gray-900">— ${testimonial.author}</p>
+        `;
+
+          testimonialItem.style.opacity = '1';
+        }, 500);
+      }
+
+      setInterval(rotateTestimonial, 6000);
+
+      // Smooth scroll for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start',
+            });
+          }
+        });
+      });
+
+      // Highlight active nav item based on scroll position
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+      function highlightNavigation() {
+        let scrollY = window.pageYOffset;
+
+        sections.forEach((section) => {
+          const sectionHeight = section.offsetHeight;
+          const sectionTop = section.offsetTop - 100;
+          const sectionId = section.getAttribute('id');
+
+          if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+            navLinks.forEach((link) => {
+              link.classList.remove('text-primary');
+              if (link.getAttribute('href') === `#${sectionId}`) {
+                link.classList.add('text-primary');
+              }
+            });
+          }
+        });
+      }
+
+      window.addEventListener('scroll', highlightNavigation);
+    </script>
+  </body>
+</html>
